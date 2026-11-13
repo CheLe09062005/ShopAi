@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "340067217190",
+    "project_id": "shopai-297a6",
+    "storage_bucket": "shopai-297a6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:340067217190:android:12208b808f3dd1659d5be7",
+        "android_client_info": {
+          "package_name": "com.shopai.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA52NtFKL32r2eETgJ0kx4oVPIs8fBd2eA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,18 @@
+# Chặn thư mục thư viện nặng
+node_modules/
+
+# Chặn file chứa API Key và cấu hình bảo mật
+.env
+.env.*
+
+# Chặn thư mục build, cache và cấu hình IDE
+dist/
+build/
+.expo/
+.idea/
+.vscode/
+.DS_Store
+
+# Chặn file log
+*.log
+npm-debug.log*

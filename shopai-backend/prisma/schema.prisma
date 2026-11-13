@@ -1,0 +1,47 @@
+// prisma/schema.prisma
+
+datasource db {
+  provider = "sqlite"                 // Đổi thành "postgresql" khi lên Production, giữ nguyên phần còn lại
+  url      = env("DATABASE_URL")     // Đọc từ .env, KHÔNG hardcode đường dẫn
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique          // Không cho 2 tài khoản trùng email
+  password  String                    // Chuỗi ĐÃ HASH bằng bcrypt — tuyệt đối không lưu plain text
+  name      String?
+  createdAt DateTime @default(now())
+  orders    Order[]                   // Một User có nhiều Order (quan hệ 1-n)
+}
+
+model Product {
+  id        String   @id              // Giữ nguyên id dạng "backend_prod_0" (Bước 7c) khi seed, KHÔNG auto uuid
+  name      String
+  price     Int                       // Lưu tiền VND bằng số nguyên, KHÔNG dùng Float (tránh sai số dấu phẩy động)
+  image     String
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id            String      @id
+  userId        String
+  user          User        @relation(fields: [userId], references: [id]) // 🔑 BỔ SUNG QUAN HỆ NÀY
+  total         Float
+  paymentMethod String      @default("cod")
+  status        String      @default("PENDING")
+  createdAt     DateTime    @default(now())
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId String                    // Cố ý KHÔNG đặt quan hệ cứng (@relation) tới Product
+  quantity  Int
+  price     Int                       // Giá SNAPSHOT tại thời điểm đặt hàng, không tra lại giá Product hiện tại
+}
